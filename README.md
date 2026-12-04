@@ -27,6 +27,18 @@ built from interviews, not the internet.**
 Built by **Sovanpanha Nonn** for ICT 340 — Vibe Coding, American University of
 Phnom Penh, Fall 2026.
 
+> **About this copy.** This repository is a course example, shared with the
+> instructor's permission for future ICT 340 students and faculty. It holds the
+> full commit history of the project as it was built and graded, one small
+> commit at a time. The live site may go offline after the course; the whole
+> database is saved in [`supabase/dump.sql`](supabase/dump.sql), so the site
+> can be rebuilt (see [Running it locally](#running-it-locally)).
+>
+> **Where to start reading:** [`supabase/policies.sql`](supabase/policies.sql)
+> (who may do what, enforced by the database), [`AGENTS.md`](AGENTS.md) (the
+> rules the AI worked under), [Security decisions](#security-decisions) and
+> [AI use](#ai-use) below, and the commit history (`git log --reverse`).
+
 ### Features
 
 - **Browse and search** 12 Field Notes, in English or Khmer, with a search
@@ -463,8 +475,8 @@ household income, the neighbour's distance, and the parents' names.
 ## Running it locally
 
 ```bash
-git clone https://github.com/panhadoodleflunky/kampot-durian.git
-cd kampot-durian
+git clone https://github.com/panhadoodleflunky/kampot-durian-field-guide.git
+cd kampot-durian-field-guide
 npm install
 npm run dev                  # http://localhost:3000
 npm run build && npx next start   # the production build, as Vercel serves it
@@ -488,6 +500,26 @@ The site reads a Supabase project with the four tables above and the
 `photos` bucket. `supabase/policies.sql` records the live rules, functions,
 grants and constraints for reading and auditing; it is a snapshot, not a
 migration, so a fresh project needs the tables created first.
+
+### Rebuilding the database from `supabase/dump.sql`
+
+`supabase/dump.sql` is a full copy of the live database, made on 4 December
+2026 with the course's read-only dump query: the tables, functions, policies,
+triggers, grants, the `photos` bucket's settings, and every row (the twelve
+Field Notes and the one published Community Note). To stand the site up on
+your own free Supabase project:
+
+1. Create a project, open the **SQL Editor**, paste the whole file and run it.
+2. Copy the project's URL and publishable key into `.env.local` (above).
+3. Sign up through the site. To act as the curator, set `role: curator` in
+   your account's app metadata and add your user id to `reviewers` (SQL
+   Editor only, as on the original).
+
+What the dump leaves out, on purpose: user accounts and passwords, keys, and
+photo files. The Field Notes' photographs are in `public/` and still load;
+the two photographs uploaded through the site point at the original
+project's storage and will break once it is gone. The rows keep their
+original owner ids, so a new account owns nothing until those are changed.
 
 After editing any Khmer text, run `node scripts/khmer-breaks.mjs <file>` to
 restore the markers that tell the browser where a Khmer line may break.
