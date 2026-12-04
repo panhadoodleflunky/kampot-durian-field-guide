@@ -430,8 +430,9 @@ before it went live.
 
 ### How commits are marked
 
-An AI-assisted commit has `[AI-assisted]` in its subject and a
-`Co-Authored-By` line naming the model. Since the `sprint-2` tag every
+An AI-assisted commit has `[AI-assisted]` in its subject. In the original
+repository each one also ended with a `Co-Authored-By` line naming the model;
+this public copy leaves those lines out, and the `[AI-assisted]` marks stay. Since the `sprint-2` tag every
 commit is marked except two: a one-line comment I wrote and an empty commit
 to redeploy. Before that tag I marked them inconsistently: the first marked
 commit is from 3 September, and some AI-assisted commits from Sprints 1 and 2
